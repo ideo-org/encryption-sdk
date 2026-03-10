@@ -97,7 +97,7 @@ export const accessControl = async (
       isSuccess:
         isEqual(...data.map((e) => e.message)) &&
         data[0]?.message === "success",
-      error: null,
+      error: data.find((d) => d.error)?.error || null,
     };
   } catch (err: any) {
     return { isSuccess: false, error: JSON.parse(err?.message) };
